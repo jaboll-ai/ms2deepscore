@@ -1351,7 +1351,7 @@ def select_nlets(
             selection_manifest.update({
                 "num_proposals": num_proposals,
                 "reuse_weight": reuse_weight,
-                "target_similarity_range": target_similarity_range,
+                "target_similarity_range": list(target_similarity_range),
             })
 
         selection_id = hashlib.sha256(

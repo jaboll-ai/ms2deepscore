@@ -40,7 +40,7 @@ from sampling import create_spectrum_nlet_generator
 def train_nlet_ms2deepscore_wrapper(
     settings: SettingsMS2Deepscore,
     n: int,
-    strategy: list[int],
+    strategy: list[int] | str,
     output_dir: Union[str, Path],
     pair_data_folder: Optional[Union[str, Path]] = None,
     settings_embedding_evaluator: Optional[SettingsEmbeddingEvaluator] = None,

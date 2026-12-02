@@ -4,17 +4,17 @@ from ms2deepscore.SettingsMS2Deepscore import SettingsEmbeddingEvaluator, Settin
 
 RANDOM_SEED = 16
 N = 8
-TRACKIO_NAME = "ms2deepscore-nlet-v2"
+TRACKIO_NAME = "ms2deepscore-nlet-v3"
 NUM_EPOCHS = 250
 SPECTRUM_FILE = Path("./runs/merged_and_cleaned_libraries_1.mgf")
 
 settings = SettingsMS2Deepscore(
     # Dataset
     spectrum_file_path=str(SPECTRUM_FILE),
-    results_folder="./trained_models",
-    training_spectra_file_name="./trained_models/train_merged_and_cleaned_libraries_1.mgf",
-    validation_spectra_file_name="./trained_models/val_merged_and_cleaned_libraries_1.mgf",
-    test_spectra_file_name="./trained_models/test_merged_and_cleaned_libraries_1.mgf",
+    results_folder="./runs/trained_models",
+    training_spectra_file_name="./runs/trained_models/train_merged_and_cleaned_libraries_1.mgf",
+    validation_spectra_file_name="./runs/trained_models/val_merged_and_cleaned_libraries_1.mgf",
+    test_spectra_file_name="./runs/trained_models/test_merged_and_cleaned_libraries_1.mgf",
     train_test_split_fraction=20,
 
     # Model architecture

@@ -32,27 +32,25 @@ strategies = {
     "DIVERSE": [0, 0, 0, 0, 0, 0, 1, 1, 2, 3],
 }
 
-PAIR_CACHE_DIR = Path("./runs/nlet_cache")
+PAIR_CACHE_DIR = Path("./runs/new_sample_cache")
 
+import sys
 
+strat_name = sys.argv[1]
+N = int(sys.argv[2])
 
-for strat_name, strat in strategies.items():
-    RUN_NAME = f"{num2tuple(N)}-s_{strat_name}-e{NUM_EPOCHS}-b{settings.batch_size}-ion_{settings.ionisation_mode}"
-    OUTPUT_DIR = Path(f"./runs/{RUN_NAME}")
+RUN_NAME = f"{num2tuple(N)}-s_{strat_name}-e{NUM_EPOCHS}-b{settings.batch_size}-ion_{settings.ionisation_mode}"
+OUTPUT_DIR = Path(f"./runs/{RUN_NAME}")
 
-    try:
-        train_nlet_ms2deepscore_wrapper(
-            settings=settings,
-            n=N,
-            strategy=strat,
-            output_dir=OUTPUT_DIR,
-            pair_data_folder=PAIR_CACHE_DIR,
-            settings_embedding_evaluator=embedding_settings,
-            early_stopping=True,
-            run_benchmark=True,
-            trackio_project=TRACKIO_NAME,
-            trackio_run_name=RUN_NAME,
-        )
-    except Exception as e:
-        print(f"{strat_name} failed: {e}")
-        continue
+train_nlet_ms2deepscore_wrapper(
+    settings=settings,
+    n=N,
+    strategy=strat_name,
+    output_dir=OUTPUT_DIR,
+    pair_data_folder=PAIR_CACHE_DIR,
+    settings_embedding_evaluator=embedding_settings,
+    early_stopping=True,
+    run_benchmark=True,
+    trackio_project=TRACKIO_NAME,
+    trackio_run_name=RUN_NAME,
+)

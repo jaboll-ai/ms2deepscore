@@ -13,13 +13,16 @@ training_spectra = load_spectra_in_ionmode(
 #     settings.validation_spectra_file_name,
 #     settings.ionisation_mode,
 # )
-for strat in SAMPLING_STRATEGIES:
-    print(f"Sampling strategy: {strat}")
-    # N-let-specific training data.
-    spectrum_nlet_generator = create_spectrum_nlet_generator(
-        spectra=training_spectra,
-        settings=settings,
-        n=N,
-        strategy=strat,
-        pair_data_folder=Path("./runs/new_sample_cache"),
-    )
+import sys
+
+strat = sys.argv[1]
+N = int(sys.argv[2])
+print(f"Sampling strategy: {strat}")
+# N-let-specific training data.
+spectrum_nlet_generator = create_spectrum_nlet_generator(
+    spectra=training_spectra,
+    settings=settings,
+    n=N,
+    strategy=strat,
+    pair_data_folder=Path("./runs/new_sample_cache"),
+)
